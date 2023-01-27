@@ -1,7 +1,7 @@
-Create an arbitrary `.mcfunction` and add it to `YourDataPack\data\qrafting_table\tags\functions\recipes.json`.
+* Create an arbitrary `.mcfunction` and add it to `YourDataPack\data\qrafting_table\tags\functions\recipes.json`.
 
 # Static Shaped Recipes
-Enter the following command in `.mcfunction`.
+* Enter the following command in `.mcfunction`.
 ```mcfunction
 execute if data entity @s {ArmorItems:[{tag:{air:EMPTYCOUNT}}]} if entity @e[tag=SLOTNUMBER,tag=ITEMNAME,distance=..0.625,limit=1] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{ITEMDATA}}
 ```
@@ -12,7 +12,7 @@ execute if data entity @s {ArmorItems:[{tag:{air:EMPTYCOUNT}}]} if entity @e[tag
 | `ITEMNAME` | The name registered in [[ItemRegistration]] or the group name. |
 | `ITEMDATA` | Finished items id and NBT. |
 
-To increase the number of items used, add `if entity @e[tag=SLOTNUMBER,tag=ITEMNAME,distance=. .0.625,limit=1]`.
+* To increase the number of items used, add `if entity @e[tag=SLOTNUMBER,tag=ITEMNAME,distance=. .0.625,limit=1]`.
 <details>
 <summary>Sample</summary>
 
@@ -29,7 +29,7 @@ execute if data entity @s {ArmorItems:[{tag:{air:4b}}]} if entity @e[tag=QT_2,ta
 <br>
 
 # Dynamic Shaped Recipes
-Enter the following command in `.mcfunction`.
+* Enter the following command in `.mcfunction`.
 ```mcfunction
 execute if data entity @s {ArmorItems:[{tag:{air:EMPTYCOUNT}}]} at @e[tag=ITEMNAME,distance=..0.625,limit=9] positioned MOVESLOT if entity @e[tag=ITEMNAME,distance=..0.001,limit=1] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{ITEMDATA}}
 ```
@@ -40,7 +40,7 @@ execute if data entity @s {ArmorItems:[{tag:{air:EMPTYCOUNT}}]} at @e[tag=ITEMNA
 | `MOVESLOT` | Use `^ ^ ^ ^0.1875` to move a slot up and `^0.1875 ^ ^` to move it left. |
 | `ITEMDATA` | Finished items id and NBT. |
 
-To increase the number of items used, add ``positioned MOVESLOT if entity @e[tag=ITEMNAME,distance=..0.001,limit=1]``.
+* To increase the number of items used, add ``positioned MOVESLOT if entity @e[tag=ITEMNAME,distance=..0.001,limit=1]``.
 <details>
 <summary>Sample</summary>
 
@@ -58,7 +58,7 @@ execute if data entity @s {ArmorItems:[{tag:{air:5b}}]} at @e[tag=QT_stone,dista
 <br>
 
 # Shapeless Recipes
-Enter the following command in `.mcfunction`.
+* Enter the following command in `.mcfunction`.
 ```mcfunction
 execute if data entity @s {ArmorItems:[{tag:{air:EMPTYCOUNT}}]} if entity @e[tag=ITEMNAME,distance=..0.625,limit=9] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{ITEMDATA}}
 ```
@@ -68,9 +68,9 @@ execute if data entity @s {ArmorItems:[{tag:{air:EMPTYCOUNT}}]} if entity @e[tag
 | `ITEMNAME` | The name registered in [[ItemRegistration]] or the group name. |
 | `ITEMDATA` | Finished items id and NBT. |
 
-To increase the number of items used, add ``if entity @e[tag=ITEMNAME,distance=..0.625,limit=9]``.
+* To increase the number of items used, add ``if entity @e[tag=ITEMNAME,distance=..0.625,limit=9]``.
 
-To use the same item more than once, enter the following command.
+* To use the same item more than once, enter the following command.
 ```mcfunction
 execute store result entity @s ArmorItems[0].tag.COUNTNAME byte 1 if entity @e[tag=ITEMNAME,distance=..0.625,limit=9]
 execute if data entity @s {ArmorItems:[{tag:{air:EMPTYCOUNT,COUNTNAME:ITEMCOUNT}}]} if entity @e[tag=ITEMNAME,distance=..0.625,limit=9] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{ITEMDATA}}

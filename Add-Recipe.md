@@ -3,14 +3,14 @@ Create an arbitrary `.mcfunction` and add it to `YourDataPack\data\qrafting_tabl
 # Static Shaped Recipes
 Enter the following command in `.mcfunction`.
 ```mcfunction
-execute if data entity @s {ArmorItems:[{tag:{air:EMPTYSLOT}}]} if entity @e[tag=SLOTNUMBER,tag=ITEMNAME,distance=..0.625,limit=1] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{ITEMDATA}}
+execute if data entity @s {ArmorItems:[{tag:{air:EMPTYCOUNT}}]} if entity @e[tag=SLOTNUMBER,tag=ITEMNAME,distance=..0.625,limit=1] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{ITEMDATA}}
 ```
-| Input area | Description. |
+| Input area | Description |
 | --- | --- |
-| `EMPTYSLOT` | Number of empty slots. |
+| `EMPTYCOUNT` | Number of empty slots. |
 | `SLOTNUMBER` | Enter the position of the slot as `QT_1`. (the placement is the same as the numeric keypad.) |
 | `ITEMNAME` | The name registered in [[ItemRegistration]] or the group name. |
-| `ITEMDATA` | Finished items id and NBT |
+| `ITEMDATA` | Finished items id and NBT. |
 
 To increase the number of items used, add `if entity @e[tag=SLOTNUMBER,tag=ITEMNAME,distance=. .0.625,limit=1]`.
 <details>
@@ -31,24 +31,24 @@ execute if data entity @s {ArmorItems:[{tag:{air:4b}}]} if entity @e[tag=QT_2,ta
 # Dynamic Shaped Recipes
 Enter the following command in `.mcfunction`.
 ```mcfunction
-execute if data entity @s {ArmorItems:[{tag:{air:空スロット}}]} at @e[tag=アイテム名,distance=..0.625,limit=9] positioned スロット移動 if entity @e[tag=アイテム名,distance=..0.001,limit=1] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{アイテムデータ}}
+execute if data entity @s {ArmorItems:[{tag:{air:EMPTYCOUNT}}]} at @e[tag=ITEMNAME,distance=..0.625,limit=9] positioned MOVESLOT if entity @e[tag=ITEMNAME,distance=..0.001,limit=1] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{ITEMDATA}}
 ```
-| 入力箇所 | 説明 |
+| Input area | Description |
 | --- | --- |
-| `空スロット` | 空のスロットの数 |
-| `アイテム名` | 使用するアイテムの[[アイテムの登録]]で登録した名前かグループ名 |
-| `スロット移動` | `^ ^ ^0.1875`で上に`^0.1875 ^ ^`で左にスロットを移動します |
-| `アイテムデータ` | 完成品のidやNBT |
+| `EMPTYCOUNT` | Number of empty slots. |
+| `ITEMNAME` | The name registered in [[ItemRegistration]] or the group name. |
+| `MOVESLOT` | Use `^ ^ ^ ^0.1875` to move a slot up and `^0.1875 ^ ^` to move it left. |
+| `ITEMDATA` | Finished items id and NBT. |
 
-使用するアイテムを増やすには`positioned スロット移動 if entity @e[tag=アイテム名,distance=..0.001,limit=1]`を追加します。
+To increase the number of items used, add ``positioned MOVESLOT if entity @e[tag=ITEMNAME,distance=..0.001,limit=1]``.
 <details>
-<summary>サンプル</summary>
+<summary>Sample</summary>
 
 ```mcfunction
-#松明
+#Torch
 execute if data entity @s {ArmorItems:[{tag:{air:7b}}]} at @e[tag=QT_stick,distance=..0.625,limit=9] positioned ^ ^ ^0.1875 if entity @e[tag=QT_+coals,distance=..0.001,limit=1] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{id:"torch",Count:4b}}
 
-#石切台
+#Stonecutter
 execute if data entity @s {ArmorItems:[{tag:{air:5b}}]} at @e[tag=QT_stone,distance=..0.625,limit=9] positioned ^-0.1875 ^ ^ if entity @e[tag=QT_stone,distance=..0.001,limit=1] positioned ^-0.1875 ^ ^ if entity @e[tag=QT_stone,distance=..0.001,limit=1] positioned ^ ^ ^0.1875 positioned ^0.1875 ^ ^ if entity @e[tag=QT_iron_ingot,distance=..0.001,limit=1] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{id:"stonecutter",Count:1b}}
 ```
 
@@ -57,38 +57,37 @@ execute if data entity @s {ArmorItems:[{tag:{air:5b}}]} at @e[tag=QT_stone,dista
 ---
 <br>
 
-
-# 不定形レシピ
-`.mcfunction`に以下のコマンドを入力します。
+# Shapeless Recipes
+Enter the following command in `.mcfunction`.
 ```mcfunction
-execute if data entity @s {ArmorItems:[{tag:{air:空スロット}}]} if entity @e[tag=アイテム名,distance=..0.625,limit=9] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{アイテムデータ}}
+execute if data entity @s {ArmorItems:[{tag:{air:EMPTYCOUNT}}]} if entity @e[tag=ITEMNAME,distance=..0.625,limit=9] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{ITEMDATA}}
 ```
-| 入力箇所 | 説明 |
+| Input area | Description |
 | --- | --- |
-| `空スロット` | 空のスロットの数 |
-| `アイテム名` | 使用するアイテムの[[アイテムの登録]]で登録した名前かグループ名 |
-| `アイテムデータ` | 完成品のidやNBT |
+| `EMPTYCOUNT` | Number of empty slots. |
+| `ITEMNAME` | The name registered in [[ItemRegistration]] or the group name. |
+| `ITEMDATA` | Finished items id and NBT. |
 
-使用するアイテムを増やすには`if entity @e[tag=アイテム名,distance=..0.625,limit=9]`を追加します。
+To increase the number of items used, add ``if entity @e[tag=ITEMNAME,distance=..0.625,limit=9]``.
 
-同じアイテムを複数使う場合は以下のコマンドを入力します。
+To use the same item more than once, enter the following command.
 ```mcfunction
-execute store result entity @s ArmorItems[0].tag.カウント名 byte 1 if entity @e[tag=アイテム名,distance=..0.625,limit=9]
-execute if data entity @s {ArmorItems:[{tag:{air:空スロット,カウント名:アイテム数}}]} if entity @e[tag=アイテム名,distance=..0.625,limit=9] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{アイテムデータ}}
+execute store result entity @s ArmorItems[0].tag.COUNTNAME byte 1 if entity @e[tag=ITEMNAME,distance=..0.625,limit=9]
+execute if data entity @s {ArmorItems:[{tag:{air:EMPTYCOUNT,COUNTNAME:ITEMCOUNT}}]} if entity @e[tag=ITEMNAME,distance=..0.625,limit=9] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{ITEMDATA}}
 ```
-| 入力箇所 | 説明 |
+| Input area | Description |
 | --- | --- |
-| `カウント名` | 数えるアイテムの名前。アイテム名とは異なっていても構いません。 |
-| `アイテム数` | 複数使用するアイテムの数を入力します。 |
+| `COUNTNAME` | The name of the item to be counted, which may be different from ITEMNAME. |
+| `ITEMCOUNT` | Enter the number of items for multiple use. |
 
 <details>
-<summary>サンプル</summary>
+<summary>Sample</summary>
 
 ```mcfunction
-#ファイヤーチャージ
+#Fire Charge
 execute if data entity @s {ArmorItems:[{tag:{air:6b}}]} if entity @e[tag=QT_+coals,distance=..0.625,limit=9] if entity @e[tag=QT_gunpowder,distance=..0.625,limit=9] if entity @e[tag=QT_blaze_powder,distance=..0.625,limit=9] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{id:"fire_charge",Count:3b}}
 
-#白色のコンクリートパウダー
+#White Concrete Powder
 execute store result entity @s ArmorItems[0].tag.sand byte 1 if entity @e[tag=QT_sand,distance=..0.625,limit=9]
 execute store result entity @s ArmorItems[0].tag.gravel byte 1 if entity @e[tag=QT_gravel,distance=..0.625,limit=9]
 

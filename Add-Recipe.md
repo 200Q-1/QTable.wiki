@@ -28,8 +28,8 @@ execute if data entity @s {ArmorItems:[{tag:{air:4b}}]} if entity @e[tag=QT_2,ta
 ---
 <br>
 
-# 位置が動かせる定形レシピ
-`.mcfunction`に以下のコマンドを入力します。
+# Dynamic Shaped Recipes
+Enter the following command in `.mcfunction`.
 ```mcfunction
 execute if data entity @s {ArmorItems:[{tag:{air:空スロット}}]} at @e[tag=アイテム名,distance=..0.625,limit=9] positioned スロット移動 if entity @e[tag=アイテム名,distance=..0.001,limit=1] at @s run summon minecraft:item ~ ~1.3 ~ {Item:{アイテムデータ}}
 ```

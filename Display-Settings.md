@@ -6,7 +6,7 @@ Create position and rotation templates.
 * Create an arbitrary `.mcfunction` and add it to `YourDataPack\data\qrafting_table\tags\functions\displays.json`.
 * Enter the following command in `.mcfunction`.
 ```mcfunction
-data merge entity @e[tag=ITEMNAME,tag=QT_Target,distance=..0.001,limit=1] {CustomName:'"TEMPLATE"'}
+execute if data entity @s {HandItems:[{id:"minecraft:ITEMNAME"}]} run data modify entity @s Tags[] set value TEMPLATE
 ```
 | Input area | Description |
 | - | - |
@@ -50,7 +50,7 @@ Sets the display position of the template.
 * Create an arbitrary `.mcfunction` and add it to `YourDataPack\data\qrafting_table\tags\functions\positions.json`.
 * Enter the following command in `.mcfunction`.
 ```mcfunction
-execute if entity @s[name=TEMPLATE] positioned ^ ^ ^ run function qrafting_table:position
+execute if entity @s[tag=TEMPLATE] positioned ^ ^ ^ run function qrafting_table:position
 ```
 | Input area | Description |
 | - | - |
@@ -67,7 +67,7 @@ Sets the display rotation of the template.
 * Enter the following command in `.mcfunction`.
 
 ```mcfunction
-data merge entity @s[name=TEMPLATE] {Pose:{RightArm:[0.0f,0.0f,0.0f]}}
+data merge entity @s[tag=TEMPLATE] {Pose:{RightArm:[0.0f,0.0f,0.0f]}}
 ```
 | Input area | Description |
 | - | - |

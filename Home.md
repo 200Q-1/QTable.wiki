@@ -1,3 +1,6 @@
+<details>
+<summary>Before 4.2.0</summary>
+
 ### [[Add Recipes]]
 * [[Static Shaped Recipes|Add Recipes#Static Shaped Recipes]]
 * [[Dynamic Shaped Recipes|Add Recipes#Dynamic Shaped Recipes]]
@@ -10,7 +13,11 @@
 2. [[Position|Display Settings#2Position]]
 3. [[Rotation|Display Settings#3Rotation]]
 
+</details>
+
 ---
+<details>
+<summary>4.2.0以前</summary>
 
 ### [[レシピの追加]]
 * [[位置が固定した定形レシピ|レシピの追加#位置が固定した定形レシピ]]
@@ -23,3 +30,5 @@
 1. [[テンプレートの設定|表示位置の設定#1テンプレートの設定]]
 2. [[位置設定|表示位置の設定#2位置設定]]
 3. [[回転設定|表示位置の設定#3回転設定]]
+
+</details>
